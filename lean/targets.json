@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042459-4E29-MatroidValuationOfTheGeneralizedMobiusPolynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the inclusion–exclusion identity\n$$\n\\mathcal M(M,t)=\\sum_{\\varnothing\\ne I\\subseteq\\{1,\\ldots,k\\}}(-1)^{|I|-1}f(P_I)\n$$\nhold in $\\mathbb Z[t]$ for every finite matroid $M$ and every matroid subdivision of its base polytope?",
+          "title": "Is the J-Möbius polynomial a matroid valuation?",
+          "value": "An affirmative answer would determine the entire J-Möbius polynomial of a matroid from the polynomials of the nonempty intersections in any matroid subdivision of its base polytope."
+        },
+        "zh": {
+          "statement": "对每个有限拟阵 $M$ 及其基多面体的每个拟阵细分，容斥等式\n$$\n\\mathcal M(M,t)=\\sum_{\\varnothing\\ne I\\subseteq\\{1,\\ldots,k\\}}(-1)^{|I|-1}f(P_I)\n$$\n是否在 $\\mathbb Z[t]$ 中成立？",
+          "title": "J-默比乌斯多项式是否为拟阵赋值？",
+          "value": "若答案为肯定，则任意拟阵的整个 J-默比乌斯多项式都可由其基多面体的任意拟阵细分中各非空交片的多项式通过容斥确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John Johnson",
+          "Max Wakefield"
+        ],
+        "locator": "Page 22, Question 6.26, first sentence.",
+        "path": "README.md",
+        "prior_credit": "Johnson and Wakefield posed the question. Their definition of the J-Möbius polynomial and the product formula for the generalized Möbius function specify the invariant. The paper credits Ardila and Sánchez and Ardila, Fink and Rincón for the valuation framework.",
+        "revision": "5e4f43bfc6b869aaee7a3998eaa57a5edda7e769",
+        "sha256": "ab1bac8f2f94c7b30645d93f7f57b0214b2122b213e7fee8e36c7722f7c8b6ee"
+      },
+      "state": "preparing",
+      "target_digest": "72d7dd7178c87fb23ed1eba4011e39b0ee6c51d197d2c135ef70000766ac3aaf"
+    }
+  }
 }
