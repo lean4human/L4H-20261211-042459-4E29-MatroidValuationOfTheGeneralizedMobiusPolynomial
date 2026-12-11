@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M$ be any matroid on a finite ground set $E$.",
+      "id": "finite-ground-set",
+      "lean_fragment": "      ∀ (M : Matroid (Fin n)) (k : ℕ) (cells : Fin k → Matroid (Fin n)),\n        let piece := fun i => basePolytope (cells i)\n        M.E = Set.univ →\n        0 < k →\n        (∀ i, (cells i).E = Set.univ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its base polytope is $P(M)=\\operatorname{conv}\\{\\mathbf{1}_B:B\\text{ is a basis of }M\\}\\subseteq\\mathbb R^E$, where $\\mathbf{1}_B$ is the incidence vector of $B$.",
+      "id": "base-polytope",
+      "lean_fragment": "      let basePolytope : Matroid (Fin n) → Set (Fin n → ℝ) := fun N =>\n        convexHull ℝ {p | ∃ B : Set (Fin n), N.IsBase B ∧\n          p = (fun i => if i ∈ B then (1 : ℝ) else 0)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matroid subdivision has finitely many maximal pieces $P(M_1),\\ldots,P(M_k)$ on the same ground set $E$. They cover $P(M)$, their vertices are vertices of $P(M)$, and the nonempty intersection of any two distinct pieces is a proper face of both.",
+      "id": "matroid-subdivision",
+      "lean_fragment": "      let properFace : Set (Fin n → ℝ) → Set (Fin n → ℝ) → Prop := fun F P =>\n        F ≠ P ∧ ∃ (w : (Fin n → ℝ) →ₗ[ℝ] ℝ) (c : ℝ),\n          (∀ p ∈ P, w p ≤ c) ∧ F = {p | p ∈ P ∧ w p = c}\n      ∀ (M : Matroid (Fin n)) (k : ℕ) (cells : Fin k → Matroid (Fin n)),\n        let piece := fun i => basePolytope (cells i)\n        M.E = Set.univ →\n        0 < k →\n        (∀ i, (cells i).E = Set.univ) →\n        (∀ (i : Fin k) (B : Set (Fin n)), (cells i).IsBase B → M.IsBase B) →\n        basePolytope M = {p | ∃ i : Fin k, p ∈ piece i} →\n        (∀ i j : Fin k, i ≠ j → (piece i ∩ piece j).Nonempty →\n          properFace (piece i ∩ piece j) (piece i) ∧\n          properFace (piece i ∩ piece j) (piece j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L(N)$ denote the flats of a matroid $N$ ordered by inclusion, let $r_N$ be its rank function, and let $\\mu$ be the ordinary Möbius function of $L(N)$. It is determined by $\\mu(x,x)=1$ and $\\sum_{x\\le u\\le y}\\mu(x,u)=0$ for $x<y$.",
+      "id": "flats-and-mobius",
+      "lean_fragment": "        let Flat := {F : Set (Fin n) // N.IsFlat F}\n        letI : Fintype Flat := Fintype.ofFinite Flat\n        letI : LocallyFiniteOrder Flat := by\n          first\n          | exact Fintype.toLocallyFiniteOrder Flat\n          | exact Fintype.toLocallyFiniteOrder\n        let corank : Flat → ℕ := fun F => (N.eRk N.E).toNat - (N.eRk F.1).toNat\n        Finset.sum Finset.univ (fun x : Flat =>\n          Finset.sum Finset.univ (fun y : Flat =>\n            Finset.sum Finset.univ (fun z : Flat =>\n              if x ≤ y ∧ y ≤ z then\n                Polynomial.C (IncidenceAlgebra.mu ℤ x y * IncidenceAlgebra.mu ℤ y z) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal M(N,t)=\\sum_{\\substack{x,y,z\\in L(N)\\\\x\\le y\\le z}}\\mu(x,y)\\mu(y,z)t^{\\,3r_N(E)-r_N(x)-r_N(y)-r_N(z)}\\in\\mathbb Z[t].\n$$",
+      "id": "j-mobius-polynomial",
+      "lean_fragment": "      let moebius : Matroid (Fin n) → Polynomial ℤ := fun N =>\n        let Flat := {F : Set (Fin n) // N.IsFlat F}\n        letI : Fintype Flat := Fintype.ofFinite Flat\n        letI : LocallyFiniteOrder Flat := by\n          first\n          | exact Fintype.toLocallyFiniteOrder Flat\n          | exact Fintype.toLocallyFiniteOrder\n        let corank : Flat → ℕ := fun F => (N.eRk N.E).toNat - (N.eRk F.1).toNat\n        Finset.sum Finset.univ (fun x : Flat =>\n          Finset.sum Finset.univ (fun y : Flat =>\n            Finset.sum Finset.univ (fun z : Flat =>\n              if x ≤ y ∧ y ≤ z then\n                Polynomial.C (IncidenceAlgebra.mu ℤ x y * IncidenceAlgebra.mu ℤ y z) *\n                  Polynomial.X ^ (corank x + corank y + corank z)\n              else 0)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonempty index set $I\\subseteq\\{1,\\ldots,k\\}$ put $P_I=\\bigcap_{i\\in I}P(M_i)$. If $P_I\\ne\\varnothing$, write $P_I=P(M_I)$ for its matroid on $E$.",
+      "id": "intersection-matroid",
+      "lean_fragment": "      let polytopeValue : Set (Fin n → ℝ) → Polynomial ℤ := fun P =>\n        if h : ∃ N : Matroid (Fin n), N.E = Set.univ ∧ basePolytope N = P then\n          moebius h.choose\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $f(P_I)=\\mathcal M(M_I,t)$ when $P_I\\ne\\varnothing$ and $f(\\varnothing)=0$.",
+      "id": "intersection-value",
+      "lean_fragment": "      let polytopeValue : Set (Fin n → ℝ) → Polynomial ℤ := fun P =>\n        if h : ∃ N : Matroid (Fin n), N.E = Set.univ ∧ basePolytope N = P then\n          moebius h.choose\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the inclusion–exclusion identity\n$$\n\\mathcal M(M,t)=\\sum_{\\varnothing\\ne I\\subseteq\\{1,\\ldots,k\\}}(-1)^{|I|-1}f(P_I)\n$$\nhold in $\\mathbb Z[t]$ for every finite matroid $M$ and every matroid subdivision of its base polytope?",
+      "id": "valuation-identity",
+      "lean_fragment": "        moebius M =\n          Finset.sum (Finset.univ.powerset.erase (∅ : Finset (Fin k))) (fun I =>\n            Polynomial.C ((-1 : ℤ) ^ (I.card - 1)) *\n              polytopeValue {p | ∀ i ∈ I, p ∈ piece i})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the standard inclusion–exclusion signs, with a positive sign for a singleton index set. This corrects the displayed sign in Definition 6.24 of the cited preprint.",
+      "id": "inclusion-exclusion-convention",
+      "lean_fragment": "          Finset.sum (Finset.univ.powerset.erase (∅ : Finset (Fin k))) (fun I =>\n            Polynomial.C ((-1 : ℤ) ^ (I.card - 1)) *\n              polytopeValue {p | ∀ i ∈ I, p ∈ piece i})",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5e4f43bfc6b869aaee7a3998eaa57a5edda7e769",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition expresses the question for every finite matroid and every matroid subdivision of its base polytope. It uses ordinary Möbius values on chains of three flats and the standard inclusion and exclusion signs for the intersection terms.",
+      "credit": "John Johnson and Max Wakefield posed the question and established the product formula for their generalized Möbius function. Their discussion credits Federico Ardila, Alex Fink, Felipe Rincón and Mario Sánchez for the valuation framework.",
+      "motivation": "Subdivision formulas can recover a matroid invariant on a whole base polytope from its values on intersections of the pieces. Johnson and Wakefield asked whether this principle also governs the entire J-Möbius polynomial.",
+      "statement": "Does the inclusion–exclusion identity\n$$\n\\mathcal M(M,t)=\\sum_{\\varnothing\\ne I\\subseteq\\{1,\\ldots,k\\}}(-1)^{|I|-1}f(P_I)\n$$\nhold in $\\mathbb Z[t]$ for every finite matroid $M$ and every matroid subdivision of its base polytope?",
+      "title": "Is the J-Möbius polynomial a matroid valuation?"
+    },
+    "zh": {
+      "contribution": "冻结命题覆盖每个有限拟阵及其基多面体的每个拟阵细分。它用三元平坦链上相邻区间的普通默比乌斯函数值定义多项式，并按标准容斥规则为各交片赋予符号。",
+      "credit": "约翰·约翰逊和马克斯·韦克菲尔德提出此问，并证明了他们所用广义默比乌斯函数的乘积公式。其论文将赋值框架追溯到费德里科·阿迪拉、亚历克斯·芬克、费利佩·林孔和马里奥·桑切斯的工作。",
+      "motivation": "细分公式可由基多面体各交片上的取值恢复整个拟阵的不变量。约翰·约翰逊和马克斯·韦克菲尔德询问整个 J-默比乌斯多项式是否也具有这一性质。",
+      "statement": "对每个有限拟阵 $M$ 及其基多面体的每个拟阵细分，容斥等式\n$$\n\\mathcal M(M,t)=\\sum_{\\varnothing\\ne I\\subseteq\\{1,\\ldots,k\\}}(-1)^{|I|-1}f(P_I)\n$$\n是否在 $\\mathbb Z[t]$ 中成立？",
+      "title": "J-默比乌斯多项式是否为拟阵赋值？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042459-4E29-MatroidValuationOfTheGeneralizedMobiusPolynomial",
+  "review_scope": {
+    "boundary_cases": "The empty ground set and rank zero are included. Empty intersections give zero, a singleton index set has a positive term, and the exponent on each triple is a nonnegative sum of coranks.",
+    "correspondence": {
+      "conclusion": "The parent integer polynomial equals the signed sum of intersection values on nonempty subfamilies. Empty intersections contribute zero, with a positive multiplier for a singleton index set.",
+      "correspondence": "A finite ground set is transported to a finite index type. Basis inclusion encodes vertex inclusion for zero-one vectors, polytope faces are exposed, and nonempty intersections recover unique same-ground matroids.",
+      "definitions": "Base polytopes are convex hulls of basis indicator vectors. The J-Möbius polynomial uses adjacent ordinary Möbius values on weakly increasing flat triples, with the sum of their coranks as exponent.",
+      "hypotheses": "The positive finite family of full-ground matroid polytopes covers the parent, its vertices come from the parent, and intersecting pairs have a common proper face.",
+      "reviewer": "site-review-CYDeoHGIyflJCrC7oiC2d-zoS1Csj_-tyKUypYbJIbI",
+      "scope": "The proposition covers all finite ranks and compares entire polynomials. The first sentence is the registered question. The following sentences list ingredients for a possible proof and Proposition 6.25 concerns the J-characteristic polynomial.",
+      "source_statement": "The first sentence of Question 6.26 on page 22 of the fixed 14 April 2022 preprint asks whether the J-Möbius polynomial is a matroid valuation. Definitions 6.23 and 6.24 specify the subdivision and valuation law."
+    },
+    "dependencies": "The target uses Mathlib for matroids, convex hulls, finite orders, incidence-algebra Möbius values and polynomials. The mathematical correspondence uses the authors’ product formula and standard facts on faces of matroid base polytopes.",
+    "domains": "Ground sets may be any finite size. Polytopes are sets of real vectors, flats are ordered by inclusion, and values lie in the integer polynomial ring.",
+    "nonvacuity": "Every finite matroid supplies a one-piece subdivision, and each such piece is a genuine base polytope. The equality quantifies over every matroid subdivision.",
+    "preparer": "site-publication-5e4f43bfc6b869aaee7a3998eaa57a5edda7e769",
+    "reviewer": "site-review-CYDeoHGIyflJCrC7oiC2d-zoS1Csj_-tyKUypYbJIbI",
+    "source_sha256": "ab1bac8f2f94c7b30645d93f7f57b0214b2122b213e7fee8e36c7722f7c8b6ee",
+    "target_digest": "72d7dd7178c87fb23ed1eba4011e39b0ee6c51d197d2c135ef70000766ac3aaf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John Johnson",
+      "Max Wakefield"
+    ],
+    "locator": "Page 22, Question 6.26, first sentence.",
+    "path": "README.md",
+    "prior_credit": "Johnson and Wakefield posed the question. Their definition of the J-Möbius polynomial and the product formula for the generalized Möbius function specify the invariant. The paper credits Ardila and Sánchez and Ardila, Fink and Rincón for the valuation framework.",
+    "revision": "5e4f43bfc6b869aaee7a3998eaa57a5edda7e769",
+    "sha256": "ab1bac8f2f94c7b30645d93f7f57b0214b2122b213e7fee8e36c7722f7c8b6ee"
+  },
+  "source_digest": "ab1bac8f2f94c7b30645d93f7f57b0214b2122b213e7fee8e36c7722f7c8b6ee",
+  "sources": {
+    "README.md": {
+      "sha256": "ab1bac8f2f94c7b30645d93f7f57b0214b2122b213e7fee8e36c7722f7c8b6ee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ n : ℕ,\n      let basePolytope : Matroid (Fin n) → Set (Fin n → ℝ) := fun N =>\n        convexHull ℝ {p | ∃ B : Set (Fin n), N.IsBase B ∧\n          p = (fun i => if i ∈ B then (1 : ℝ) else 0)}\n      let moebius : Matroid (Fin n) → Polynomial ℤ := fun N =>\n        let Flat := {F : Set (Fin n) // N.IsFlat F}\n        letI : Fintype Flat := Fintype.ofFinite Flat\n        letI : LocallyFiniteOrder Flat := by\n          first\n          | exact Fintype.toLocallyFiniteOrder Flat\n          | exact Fintype.toLocallyFiniteOrder\n        let corank : Flat → ℕ := fun F => (N.eRk N.E).toNat - (N.eRk F.1).toNat\n        Finset.sum Finset.univ (fun x : Flat =>\n          Finset.sum Finset.univ (fun y : Flat =>\n            Finset.sum Finset.univ (fun z : Flat =>\n              if x ≤ y ∧ y ≤ z then\n                Polynomial.C (IncidenceAlgebra.mu ℤ x y * IncidenceAlgebra.mu ℤ y z) *\n                  Polynomial.X ^ (corank x + corank y + corank z)\n              else 0)))\n      let polytopeValue : Set (Fin n → ℝ) → Polynomial ℤ := fun P =>\n        if h : ∃ N : Matroid (Fin n), N.E = Set.univ ∧ basePolytope N = P then\n          moebius h.choose\n        else 0\n      let properFace : Set (Fin n → ℝ) → Set (Fin n → ℝ) → Prop := fun F P =>\n        F ≠ P ∧ ∃ (w : (Fin n → ℝ) →ₗ[ℝ] ℝ) (c : ℝ),\n          (∀ p ∈ P, w p ≤ c) ∧ F = {p | p ∈ P ∧ w p = c}\n      ∀ (M : Matroid (Fin n)) (k : ℕ) (cells : Fin k → Matroid (Fin n)),\n        let piece := fun i => basePolytope (cells i)\n        M.E = Set.univ →\n        0 < k →\n        (∀ i, (cells i).E = Set.univ) →\n        (∀ (i : Fin k) (B : Set (Fin n)), (cells i).IsBase B → M.IsBase B) →\n        basePolytope M = {p | ∃ i : Fin k, p ∈ piece i} →\n        (∀ i j : Fin k, i ≠ j → (piece i ∩ piece j).Nonempty →\n          properFace (piece i ∩ piece j) (piece i) ∧\n          properFace (piece i ∩ piece j) (piece j)) →\n        moebius M =\n          Finset.sum (Finset.univ.powerset.erase (∅ : Finset (Fin k))) (fun I =>\n            Polynomial.C ((-1 : ℤ) ^ (I.card - 1)) *\n              polytopeValue {p | ∀ i ∈ I, p ∈ piece i})\n",
+    "state": "preparing",
+    "target_digest": "72d7dd7178c87fb23ed1eba4011e39b0ee6c51d197d2c135ef70000766ac3aaf"
+  },
+  "target_id": "proposition"
+}
