@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size zero and arbitrary loops are allowed. The positivity condition concerns the number of pieces, so the ground may be empty.",
+      "clause": "finite-ground-set",
+      "conclusion": "The valuation equality is tested on each such parent and every family that satisfies the geometric hypotheses.",
+      "definitions": "Relabel a finite ground set by an equivalence with the standard finite index type. The full-ground hypothesis keeps the originally specified ground, including its loops.",
+      "dependencies": "Relabelling transports bases, ranks and flats and permutes the polytope coordinates, preserving faces and the incidence order.",
+      "hypotheses": "The parent and every piece have the same full ground, and a subdivision uses a positive number of pieces.",
+      "nonvacuity": "Every finite ground set can be relabelled, and the one-piece subdivision meets these assumptions at every ground size.",
+      "quantifiers": "The outer quantifier ranges over all natural ground sizes. For each size the target quantifies over the parent matroid and every finite indexed family of pieces.",
+      "scope_and_credit": "The finite-matroid scope comes from Definitions 6.23 and 6.24 as used by Johnson and Wakefield in Question 6.26.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A rank-zero matroid has the empty basis and its base polytope is the singleton zero vector, including on the empty ground set.",
+      "clause": "base-polytope",
+      "conclusion": "The resulting convex hull is the object whose cover, vertices and faces enter the subdivision hypotheses.",
+      "definitions": "A basis gives a real vector with value one on the basis and zero elsewhere. Its generating vectors are taken in a real convex hull.",
+      "dependencies": "A zero-one point of the hull must be a generating basis vector, since an extreme coordinate forces that coordinate in every positively weighted vector in its convex representation.",
+      "hypotheses": "The generator uses the matroid basis predicate, and the coordinate space is shared by the parent and its pieces.",
+      "nonvacuity": "Every finite matroid has a basis, so these real convex hulls are nonempty at every ground size.",
+      "quantifiers": "This definition applies to the parent, every piece and every matroid representing an intersection on the finite ground set.",
+      "scope_and_credit": "The displayed convex hull in John Johnson and Max Wakefield, Section Six point Two before Definition 6.23, supplies this formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disjoint pieces impose no face witness. A singleton family has no pair to test. Coincident or nested pieces at distinct indices violate properness.",
+      "clause": "matroid-subdivision",
+      "conclusion": "For these polytopes the basis implication is equivalent to vertex inclusion. The two supporting equalities encode the common proper face condition.",
+      "definitions": "The union is encoded by its membership predicate. A proper face is the equality set of a supporting linear functional and must differ from the piece.",
+      "dependencies": "Every face of a finite polytope is exposed. Each zero-one basis vector is a vertex, as witnessed by a functional with positive signs on its ones and negative signs on its zeros.",
+      "hypotheses": "The pieces have the parent ground set, their bases are parent bases, they cover the parent, and nonempty pairwise intersections are proper faces of both pieces.",
+      "nonvacuity": "The parent as sole piece meets the geometric assumptions. Supporting linear functionals on the ambient space also describe faces of lower-dimensional polytopes.",
+      "quantifiers": "The hypotheses range over every indexed family of positive finite size, every basis of every piece and every pair of distinct piece indices.",
+      "scope_and_credit": "Definition 6.23 supplies the geometry and Definition 6.24 specifies the maximal pieces. A family satisfying the proper face condition consists of mutually nonnested pieces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal value is one even for a one-element flat lattice. The least flat may contain loops and is included by the flat predicate.",
+      "clause": "flats-and-mobius",
+      "conclusion": "The two incidence values in a polynomial term are evaluated on the successive intervals of the same flat lattice.",
+      "definitions": "The subtype is the carrier of flats. The incidence-algebra Möbius value over the integers gives the ordinary function characterized by the stated recursion.",
+      "dependencies": "The incidence product of the Möbius and zeta functions is the identity, which gives the stated closed-interval recursion in the ordinary incidence algebra.",
+      "hypotheses": "Finiteness of the ground gives a finite flat carrier and finite order intervals. The flat subtype inherits set inclusion.",
+      "nonvacuity": "Every matroid has its whole ground as a flat, giving a nonempty flat carrier and diagonal terms.",
+      "quantifiers": "The subtype ranges over all flats of the input matroid. The ordinary Möbius recursion runs over diagonal and strict intervals in the flat inclusion order.",
+      "scope_and_credit": "The conventions come from the incidence-algebra preliminaries and the product in Johnson and Wakefield Theorem 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated flats remain in the sum. In rank zero there is a single flat and its diagonal contribution is the constant polynomial one.",
+      "clause": "j-mobius-polynomial",
+      "conclusion": "The exponent equals three times the ground rank minus the three flat ranks. The coefficient injection and indeterminate give the specified integer polynomial.",
+      "definitions": "Each term multiplies the two adjacent ordinary Möbius values and raises the indeterminate to the sum of the three flat coranks.",
+      "dependencies": "Theorem 5.2 gives the adjacent Möbius product, Definition 6.2 sets the exponent, and Proposition 6.10 writes it as the sum of coranks.",
+      "hypotheses": "The finite extended ranks are converted to natural numbers. A flat rank is at most the ground rank, so natural subtraction gives each usual corank.",
+      "nonvacuity": "The triple of top flats contributes a constant term. The formula applies to the parent and each same-ground intersection matroid at every finite rank.",
+      "quantifiers": "The three nested finite sums range over all ordered triples of flats, with a guard retaining precisely the weakly increasing triples.",
+      "scope_and_credit": "This is Johnson and Wakefield’s J-Möbius polynomial, using all weakly increasing flat triples and all integer coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton index set returns the piece itself. A nonempty intersection of several pieces can have lower dimension than its pieces.",
+      "clause": "intersection-matroid",
+      "conclusion": "The same-ground matroid selected for the intersection is unique because the polytope recovers its basis vectors and hence its bases.",
+      "definitions": "A nonempty common intersection is a face of each participating piece. The bases maximizing a supporting weight give a matroid on the same ground set.",
+      "dependencies": "Weight-maximizing bases arise from the successive restriction and contraction minors along the sorted weight classes. Their direct sum provides the required matroid.",
+      "hypotheses": "Fix one index in the chosen set. If the common intersection is nonempty, all the pairwise intersections with that piece are faces there and their intersection is a face there.",
+      "nonvacuity": "The chosen branch has a matroid witness for every nonempty simultaneous intersection, including every singleton index set.",
+      "quantifiers": "Each nonempty set of piece indices determines the simultaneous intersection through the membership condition in the final line of Lean.",
+      "scope_and_credit": "This makes explicit the evaluation on intersection polytopes in Definitions 6.23 and 6.24 as applied in Question 6.26.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty intersection contributes zero. An empty ground set gives a nonempty rank-zero base polytope with represented value one.",
+      "clause": "intersection-value",
+      "conclusion": "The represented branch yields the intersection matroid’s polynomial. For an empty intersection the default branch yields zero.",
+      "definitions": "The represented branch evaluates a chosen full-ground matroid having the given base polytope. The default branch is the zero polynomial.",
+      "dependencies": "Choice selects the representative whose bases are recovered from its polytope. The standard matroid face property provides existence on nonempty intersections.",
+      "hypotheses": "Subdivision hypotheses give a matroid representative for every nonempty intersection. A base polytope of a finite matroid is always nonempty.",
+      "nonvacuity": "Every single piece supplies a represented input. The zero convention covers an empty common intersection whenever one occurs.",
+      "quantifiers": "The value function is defined on coordinate sets and the identity calls it on intersections parametrized by nonempty collections of pieces.",
+      "scope_and_credit": "The manuscript gives the zero convention intended by Definition 6.24 and uses Definition 6.2 for the nonempty intersection values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton contributes with positive sign. Empty intersections contribute zero and the empty collection of indices is excluded from the sum.",
+      "clause": "valuation-identity",
+      "conclusion": "The left side is the whole parent polynomial. The right side adds the whole intersection polynomials with the inclusion and exclusion signs by index cardinality.",
+      "definitions": "The finite powerset with the empty member erased enumerates the nonempty index subsets. The set comprehension gives each simultaneous intersection.",
+      "dependencies": "Integer signs are injected as constant polynomials. Relabelling the finite piece index set preserves the subset cardinalities and the sum.",
+      "hypotheses": "The preceding same-ground, cover, vertex and common-face conditions give the matroid subdivisions used in the source question.",
+      "nonvacuity": "For the single-piece subdivision both sides give the parent’s value. The same quantified statement includes subdivisions with several pieces.",
+      "quantifiers": "The equality is asserted for every finite parent matroid and every family of maximal pieces satisfying the preceding implications.",
+      "scope_and_credit": "Question 6.26 asks whether this valuation law holds. The positive equality is the proposition whose truth or falsity can be established.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed exponent would give a negative singleton term. In rank zero the one-flat sum is one, so that printed reading fails for the trivial subdivision.",
+      "clause": "inclusion-exclusion-convention",
+      "conclusion": "The standard signs express the intended weak valuation identity and repair the inconsistent displayed sign in the fixed preprint.",
+      "definitions": "The sign is the power of negative one with exponent one less than the number of indices. A singleton has exponent zero.",
+      "dependencies": "The paragraph linking Definitions 6.23 and 6.24 refers to the established valuation framework in references four and five.",
+      "hypotheses": "The paragraph before Definition 6.24 adopts standard weak valuation on subdivisions. The manuscript specifies zero at the empty polytope and sums over nonempty index sets.",
+      "nonvacuity": "The one-piece equality and the two-piece formula have the usual signs. The condition still imposes the full equality on subdivisions with several pieces.",
+      "quantifiers": "All summed index sets are nonempty, so the cardinality used in the sign is at least one.",
+      "scope_and_credit": "The frozen assumptions disclose the editorial normalization. Johnson and Wakefield retain attribution for the original question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "43f541dff75734d2418cad93021df8864b31181ed301105f98979268dfa85148",
+  "repository": "lean4human/L4H-20261211-042459-4E29-MatroidValuationOfTheGeneralizedMobiusPolynomial",
+  "reviewer_operation": "site-review-CYDeoHGIyflJCrC7oiC2d-zoS1Csj_-tyKUypYbJIbI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint states the question on page 22 and flags it in the introduction on pages 2 and 3. I checked the valuation obligation in Definitions 6.23 and 6.24 and traced its polynomial through Theorem 5.2, Definition 6.2 and Proposition 6.10. The manuscript and Lean agree on the finite ground, all subdivision conditions, closed flat intervals, the corank exponent, intersection values and the signed equality. The standard weak valuation cited in the surrounding paragraph supplies the zero empty value and positive singleton sign, repairing the printed formula. Proposition 6.25 concerns the J-characteristic polynomial. The two sentences following Question 6.26 identify possible ingredients, including a valuation on the opposite lattice of flats, and leave the requested law open in this version.",
+  "source_digest": "ab1bac8f2f94c7b30645d93f7f57b0214b2122b213e7fee8e36c7722f7c8b6ee",
+  "target_id": "proposition"
+}
