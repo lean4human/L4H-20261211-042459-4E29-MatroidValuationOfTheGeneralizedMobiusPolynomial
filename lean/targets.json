@@ -24,6 +24,30 @@
           "value": "若答案为肯定，则任意拟阵的整个 J-默比乌斯多项式都可由其基多面体的任意拟阵细分中各非空交片的多项式通过容斥确定。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty ground set and rank zero are included. Empty intersections give zero, a singleton index set has a positive term, and the exponent on each triple is a nonnegative sum of coranks.",
+        "correspondence": {
+          "conclusion": "The parent integer polynomial equals the signed sum of intersection values on nonempty subfamilies. Empty intersections contribute zero, with a positive multiplier for a singleton index set.",
+          "correspondence": "A finite ground set is transported to a finite index type. Basis inclusion encodes vertex inclusion for zero-one vectors, polytope faces are exposed, and nonempty intersections recover unique same-ground matroids.",
+          "definitions": "Base polytopes are convex hulls of basis indicator vectors. The J-Möbius polynomial uses adjacent ordinary Möbius values on weakly increasing flat triples, with the sum of their coranks as exponent.",
+          "hypotheses": "The positive finite family of full-ground matroid polytopes covers the parent, its vertices come from the parent, and intersecting pairs have a common proper face.",
+          "reviewer": "site-review-CYDeoHGIyflJCrC7oiC2d-zoS1Csj_-tyKUypYbJIbI",
+          "scope": "The proposition covers all finite ranks and compares entire polynomials. The first sentence is the registered question. The following sentences list ingredients for a possible proof and Proposition 6.25 concerns the J-characteristic polynomial.",
+          "source_statement": "The first sentence of Question 6.26 on page 22 of the fixed 14 April 2022 preprint asks whether the J-Möbius polynomial is a matroid valuation. Definitions 6.23 and 6.24 specify the subdivision and valuation law."
+        },
+        "dependencies": "The target uses Mathlib for matroids, convex hulls, finite orders, incidence-algebra Möbius values and polynomials. The mathematical correspondence uses the authors’ product formula and standard facts on faces of matroid base polytopes.",
+        "domains": "Ground sets may be any finite size. Polytopes are sets of real vectors, flats are ordered by inclusion, and values lie in the integer polynomial ring.",
+        "evidence": {
+          "audit_sha256": "958393492eccd6b5c4fad21c406df199cf917a4e7f0e1a179d220017d0323e4d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "43f541dff75734d2418cad93021df8864b31181ed301105f98979268dfa85148"
+        },
+        "nonvacuity": "Every finite matroid supplies a one-piece subdivision, and each such piece is a genuine base polytope. The equality quantifies over every matroid subdivision.",
+        "preparer": "site-publication-5e4f43bfc6b869aaee7a3998eaa57a5edda7e769",
+        "reviewer": "site-review-CYDeoHGIyflJCrC7oiC2d-zoS1Csj_-tyKUypYbJIbI",
+        "source_sha256": "ab1bac8f2f94c7b30645d93f7f57b0214b2122b213e7fee8e36c7722f7c8b6ee",
+        "target_digest": "72d7dd7178c87fb23ed1eba4011e39b0ee6c51d197d2c135ef70000766ac3aaf"
+      },
       "source": {
         "authors": [
           "John Johnson",
@@ -35,7 +59,7 @@
         "revision": "5e4f43bfc6b869aaee7a3998eaa57a5edda7e769",
         "sha256": "ab1bac8f2f94c7b30645d93f7f57b0214b2122b213e7fee8e36c7722f7c8b6ee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "72d7dd7178c87fb23ed1eba4011e39b0ee6c51d197d2c135ef70000766ac3aaf"
     }
   }
